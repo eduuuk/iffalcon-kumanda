@@ -213,11 +213,14 @@ class MainActivity : Activity() {
     title: String,
     action: () -> Unit
 ) {
-    val button = Button(this).apply {
+    val button = TextView(this).apply {
         text = title
-        textSize = 16f
+        textSize = 18f
+        gravity = Gravity.CENTER
         setTextColor(android.graphics.Color.BLACK)
         setBackgroundColor(android.graphics.Color.LTGRAY)
+        isClickable = true
+        isFocusable = true
         setOnClickListener { action() }
     }
 
