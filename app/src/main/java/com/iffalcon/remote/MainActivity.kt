@@ -209,28 +209,30 @@ class MainActivity : Activity() {
     }
 
     private fun addButton(
-        parent: LinearLayout,
-        title: String,
-        action: () -> Unit
-    ) {
-        val button = Button(this).apply {
-            text = title
-            textSize = 14f
-            setOnClickListener { action() }
-        }
+    parent: LinearLayout,
+    title: String,
+    action: () -> Unit
+) {
+    val button = Button(this).apply {
+        text = title
+        textSize = 16f
+        setTextColor(android.graphics.Color.BLACK)
+        setBackgroundColor(android.graphics.Color.LTGRAY)
+        setOnClickListener { action() }
+    }
 
-        parent.addView(
-            button,
-            LinearLayout.LayoutParams(
-                0,
-                58,
-                1f
-            ).apply {
-                setMargins(3, 3, 3, 3)
-            }
+    val params = if (parent.orientation == LinearLayout.HORIZONTAL) {
+        LinearLayout.LayoutParams(0, 58, 1f)
+    } else {
+        LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            58
         )
     }
 
+    params.setMargins(4, 4, 4, 4)
+    parent.addView(button, params)
+}
     private fun addSpace(parent: LinearLayout) {
         val space = TextView(this)
         parent.addView(
